@@ -3,6 +3,7 @@ package com.controller;
 import com.model.Student;
 import com.service.StudentService;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -25,6 +26,10 @@ public class StudentController {
         return "Student added successfully";
     }
 
-    // add the logic to get the student by id with service layer
+    @GetMapping("/students/{id}")
+    public Student getStudentById(@PathVariable int id) {
+        return service.getStudentById(id);
+    }    
 
+    // add the logic to delete a student by id with controller layer
 }

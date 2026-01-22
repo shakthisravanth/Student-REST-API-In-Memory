@@ -23,6 +23,16 @@ public class StudentRepository {
 			students.add(student);
 		}
 
-		// add the logic to get the student by id from the List
+		public Student findById(int id) {
+
+			for (Student student : students) {
+				if (student.getId() == id) {
+					return student;
+				}
+			}
 		
+			return null;
+		}
+		
+		// add the logic to delete a student by id from the List
 }

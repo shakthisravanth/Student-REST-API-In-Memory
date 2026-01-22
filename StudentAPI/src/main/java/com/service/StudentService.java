@@ -17,5 +17,9 @@ public class StudentService {
 			repository.save(student);
 		}
 
-        // complete the logic to get the student by id with repository layer
+		public Student getStudentById(int id) {
+			return repository.findById(id);
+		}
+
+        // add the logic to delete a student by id with service layer
 }
