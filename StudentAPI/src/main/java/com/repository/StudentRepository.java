@@ -33,6 +33,20 @@ public class StudentRepository {
 		
 			return null;
 		}
+
+		public boolean deleteById(int id) {
+
+			for (Student student : students) {
+				if (student.getId() == id) {
+					students.remove(student);
+					return true;
+				}
+			}
 		
-		// add the logic to delete a student by id from the List
+			return false;
+		}
+		
+		// implement the logic to update a student by id from the List
+		
+		
 }

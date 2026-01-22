@@ -21,5 +21,10 @@ public class StudentService {
 			return repository.findById(id);
 		}
 
-        // add the logic to delete a student by id with service layer
+		public boolean deleteStudentById(int id) {
+			return repository.deleteById(id);
+		}
+
+        // implement the logic to update a student by id with service layer
+		
 }

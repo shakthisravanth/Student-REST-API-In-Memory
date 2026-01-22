@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.DeleteMapping;
+
 
 import java.util.List;
 
@@ -29,7 +31,20 @@ public class StudentController {
     @GetMapping("/students/{id}")
     public Student getStudentById(@PathVariable int id) {
         return service.getStudentById(id);
-    }    
+    }  
+    
+    @DeleteMapping("/students/{id}")
+    public String deleteStudent(@PathVariable int id) {
 
-    // add the logic to delete a student by id with controller layer
+        boolean deleted = service.deleteStudentById(id);
+
+        if (deleted) {
+            return "Student deleted successfully";
+        } else {
+            return "Student not found";
+        }
+    }
+
+    // add the mapping for the update student by id
+
 }
