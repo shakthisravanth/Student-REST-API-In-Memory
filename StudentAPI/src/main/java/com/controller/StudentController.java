@@ -16,4 +16,6 @@ public class StudentController {
     public List<Student> getStudents() {
         return service.getAllStudents();
     }
+
+    // add the logic of adding a new student with service layer
 }
