@@ -3,6 +3,8 @@ package com.controller;
 import com.model.Student;
 import com.service.StudentService;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -17,5 +19,12 @@ public class StudentController {
         return service.getAllStudents();
     }
 
-    // add the logic of adding a new student with service layer
+    @PostMapping("/students")
+    public String addStudent(@RequestBody Student student) {
+        service.addStudent(student);
+        return "Student added successfully";
+    }
+
+    // add the logic to get the student by id with service layer
+
 }

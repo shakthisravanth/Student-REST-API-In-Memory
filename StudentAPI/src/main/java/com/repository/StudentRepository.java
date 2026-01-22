@@ -19,5 +19,10 @@ public class StudentRepository {
 				return students;
 		}
 
-		// add the logic of adding a new student to the List
+        public void save(Student student) {
+			students.add(student);
+		}
+
+		// add the logic to get the student by id from the List
+		
 }

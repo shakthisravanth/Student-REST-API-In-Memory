@@ -13,5 +13,9 @@ public class StudentService {
 				return repository.findAll();
 		}
 
-        // add the logic of adding a new student with repository layer
+		public void addStudent(Student student) {
+			repository.save(student);
+		}
+
+        // complete the logic to get the student by id with repository layer
 }
